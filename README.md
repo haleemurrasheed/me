@@ -48,6 +48,6 @@ I connect business processes with technical solutions. IT project coordinator an
 
 ## Let's connect
 
-- 🌐 [About Me](https://haleemurrasheed.github.io/haleemrasheed/)
+- 🌐 [GitHub](https://haleemurrasheed.github.io/haleemrasheed/)
 - 💼 [LinkedIn](https://www.linkedin.com/in/haleem-ur-rasheed-04992421/)
 - ✉️ [haleem.rasheed@me.com](mailto:haleem.rasheed@me.com)
