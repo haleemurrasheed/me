@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haleem ur Rasheed – Automation, AI, data and web development</title>
+<meta name="claude:search" content="Personal portfolio website of an IT project coordinator and data professional. It has an about section with skills, a grid of projects with live demos and code links, including an n8n workflow that uses a local AI model, a section on interests, and a contact section. Green and black design with a light and dark mode toggle. Similar to a developer portfolio or online CV.">
+<meta name="description" content="Haleem ur Rasheed: IT project coordinator and data professional with an MBA in Management Information Systems, building automation workflows with n8n and local AI models, and full-stack web skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f8f3;--surface:#ffffff;--text:#0c1d14;--muted:#475f52;--accent:#0b6b3a;--accent-ink:#ffffff;--line:#cadfd0;--glow:rgba(11,107,58,.12);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#050806;--surface:#0c120f;--text:#e7f1ea;--muted:#8ea597;--accent:#3fdc86;--accent-ink:#04110a;--line:#1b2a21;--glow:rgba(63,220,134,.14);color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#050806;--surface:#0c120f;--text:#e7f1ea;--muted:#8ea597;--accent:#3fdc86;--accent-ink:#04110a;--line:#1b2a21;--glow:rgba(63,220,134,.14);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px}
+.brand{font:700 1.15rem var(--serif);color:var(--text);text-decoration:none}
+.nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;overflow-x:auto}
+.nav li a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500;white-space:nowrap}
+.nav li a:hover{color:var(--accent)}
+.toggle{background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:.4rem .85rem;font:500 .9rem var(--sans);cursor:pointer;white-space:nowrap}
+.toggle:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:720px){.nav ul{display:none}}
+
+.hero{padding:clamp(3rem,9vw,6.5rem) 0 clamp(2.5rem,6vw,4rem);background:radial-gradient(60rem 28rem at 85% -10%,var(--glow),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:2.5rem;align-items:center}
+@media (max-width:720px){.hero .wrap{grid-template-columns:1fr}.mono{order:-1}}
+h1{font:700 clamp(2.6rem,8.5vw,5.6rem)/1 var(--serif);letter-spacing:-.025em;margin:0 0 1.2rem}
+.lede{font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.45;max-width:34ch;margin:0 0 1.6rem}
+.sub{color:var(--muted);max-width:56ch;margin:0 0 1.8rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:10px;border:1px solid var(--accent);font-weight:600;text-decoration:none;font-size:.98rem}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.btn:hover{filter:brightness(1.1)}
+.mono{width:clamp(120px,22vw,210px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:2px solid var(--accent);font:700 clamp(2.2rem,7vw,4rem) var(--serif);color:var(--accent);background:var(--surface);box-shadow:0 0 0 10px var(--glow)}
+.now{margin-top:2rem;padding:.9rem 1.1rem;border-left:3px solid var(--accent);background:var(--surface);max-width:60ch;font-size:.98rem}
+.now b{font-weight:600}
+
+section{padding:clamp(2.5rem,6vw,4.2rem) 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.7rem,4vw,2.3rem)/1.15 var(--serif);margin:0 0 1.6rem;letter-spacing:-.01em}
+h3{font:600 1.15rem/1.3 var(--sans);margin:0 0 .35rem}
+p{margin:0 0 1rem}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:2.5rem}
+@media (max-width:800px){.about{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0 0 1.2rem;padding:0}
+.chips li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.3rem .8rem;font-size:.9rem}
+.group-title{font-weight:600;font-size:.95rem;margin:1.1rem 0 .55rem;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.4rem;display:flex;flex-direction:column;gap:.5rem}
+.card p{color:var(--muted);margin:0;font-size:.98rem}
+.card .tags{color:var(--accent);font-size:.88rem;font-weight:500;margin-top:auto;padding-top:.6rem}
+.links{display:flex;gap:1.1rem;margin-top:.4rem}.links a{font-weight:600;text-decoration:none}.links a:hover{text-decoration:underline}
+.card a.more{font-weight:600;text-decoration:none;margin-top:.4rem}
+.card a.more:hover{text-decoration:underline}
+
+.timeline{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 1.9rem}
+.timeline li::before{content:"";position:absolute;left:calc(-1.4rem - 7px);top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.when{color:var(--muted);font-size:.9rem;margin:0 0 .2rem}
+.org{color:var(--muted);margin:0 0 .5rem;font-style:italic}
+.timeline ul{margin:0;padding-left:1.1rem;color:var(--text)}
+.timeline ul li{padding:0 0 .3rem;position:static}
+.timeline ul li::before{display:none}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+@media (max-width:800px){.two{grid-template-columns:1fr}}
+.plain{list-style:none;margin:0;padding:0}
+.plain li{padding:.55rem 0;border-bottom:1px solid var(--line)}
+.plain small{display:block;color:var(--muted)}
+.contact p{max-width:52ch;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Haleem ur Rasheed</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#beyond">Beyond code</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="toggle" id="theme" type="button" aria-label="Switch between light and dark mode">Dark mode</button>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Haleem ur Rasheed</h1>
+      <p class="lede">I connect business processes with technical solutions.</p>
+      <p class="sub">IT project coordinator and data professional with an MBA in Management Information Systems, based near Würzburg, Germany. I run digital projects today, automate data work with Python and n8n, and am building full-stack web skills on top of a data and analytics background.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See projects</a>
+        <a class="btn ghost" href="https://github.com/haleemurrasheed" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/haleem-ur-rasheed-04992421/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="now"><b>Currently learning:</b> TypeScript, Node.js and React through Full Stack Open, and workflow automation with n8n and local AI models through hands-on projects.</p>
+    </div>
+    <div class="mono" aria-hidden="true">HR</div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About</h2>
+      <p>I started in accounting and operations, moved into data analysis and research, and now lead the technical side of a health-focused non-profit. Across all of it, my work is the same: understand what people need, structure the work, and make the data and tools fit.</p>
+      <p>Since 2019 I have taught myself data science, databases and modern web architecture while building prototypes and automation scripts. Recently I built an n8n workflow that checks product data and reviews the text a local AI model writes, which showed me how much AI output needs checking. I like picking up new tools quickly, and I enjoy mathematics and languages too. I speak English, German, Urdu, Punjabi and some French.</p>
+    </div>
+    <div>
+      <h2>Skills</h2>
+      <p class="group-title">Data and programming</p>
+      <ul class="chips"><li>Python</li><li>Pandas, NumPy, scikit-learn</li><li>R</li><li>SQL</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li></ul>
+      <p class="group-title">Automation and AI</p>
+      <ul class="chips"><li>n8n workflows</li><li>Local AI models (Ollama)</li><li>APIs and JSON</li><li>Python scripting</li></ul>
+      <p class="group-title">Web and tools</p>
+      <ul class="chips"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Git and GitHub</li><li>Linux CLI</li><li>LaTeX</li></ul>
+      <p class="group-title">Project work</p>
+      <ul class="chips"><li>Project coordination</li><li>Requirements analysis</li><li>Process optimization</li><li>Reporting</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Product Data Checker</h3>
+        <p>An n8n workflow that fetches product data from an API, checks it for data errors, lets a local AI model write one-sentence descriptions, and flags AI text that needs a human review.</p>
+        <span class="tags">n8n, Ollama, API and JSON, JavaScript</span>
+        <div class="links"><a href="https://github.com/haleemurrasheed/n8n-product-data-checker" target="_blank" rel="noopener">Code and write-up</a></div>
+      </article>
+      <article class="card">
+        <h3>Weather app</h3>
+        <p>Search for a city and see its current weather, pulled live from a weather API.</p>
+        <span class="tags">JavaScript, Web API</span>
+        <div class="links"><a href="https://haleemurrasheed.github.io/weatherAPI/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/haleemurrasheed/weatherAPI" target="_blank" rel="noopener">Code</a></div>
+      </article>
+      <article class="card">
+        <h3>Dashboard</h3>
+        <p>An admin dashboard layout with a sidebar, header and card grid.</p>
+        <span class="tags">HTML, CSS</span>
+        <div class="links"><a href="https://haleemurrasheed.github.io/dashboard/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/haleemurrasheed/dashboard" target="_blank" rel="noopener">Code</a></div>
+      </article>
+      <article class="card">
+        <h3>Library</h3>
+        <p>Add books to a personal library and mark each one as read or unread.</p>
+        <span class="tags">HTML, CSS, JavaScript</span>
+        <div class="links"><a href="https://haleemurrasheed.github.io/library/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/haleemurrasheed/library" target="_blank" rel="noopener">Code</a></div>
+      </article>
+      <article class="card">
+        <h3>To-do list</h3>
+        <p>Create, complete and remove tasks in a simple to-do list.</p>
+        <span class="tags">HTML, CSS, JavaScript</span>
+        <div class="links"><a href="https://haleemurrasheed.github.io/toDo/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/haleemurrasheed/toDo" target="_blank" rel="noopener">Code</a></div>
+      </article>
+      
+      <article class="card">
+        <h3>Calculator</h3>
+        <p>A calculator for everyday arithmetic, with keyboard and click input.</p>
+        <span class="tags">HTML, CSS, JavaScript</span>
+        <div class="links"><a href="https://haleemurrasheed.github.io/calculator/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/haleemurrasheed/calculator" target="_blank" rel="noopener">Code</a></div>
+      </article>
+      <article class="card">
+        <h3>Tic-tac-toe</h3>
+        <p>Two-player tic-tac-toe that runs in the browser.</p>
+        <span class="tags">HTML, CSS, JavaScript</span>
+        <div class="links"><a href="https://haleemurrasheed.github.io/tic-tac-toe/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/haleemurrasheed/tic-tac-toe" target="_blank" rel="noopener">Code</a></div>
+      </article>
+      <article class="card">
+        <h3>Rock, paper, scissors</h3>
+        <p>Play rock, paper, scissors against the computer.</p>
+        <span class="tags">HTML, CSS, JavaScript</span>
+        <div class="links"><a href="https://haleemurrasheed.github.io/R-P-S/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/haleemurrasheed/R-P-S" target="_blank" rel="noopener">Code</a></div>
+      </article>
+      <article class="card">
+        <h3>Etch-a-Sketch</h3>
+        <p>A drawing grid where you sketch by moving the mouse over squares.</p>
+        <span class="tags">HTML, CSS, JavaScript</span>
+        <div class="links"><a href="https://haleemurrasheed.github.io/Etch-a-Sketch/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/haleemurrasheed/Etch-a-Sketch" target="_blank" rel="noopener">Code</a></div>
+      </article>
+      
+    </div>
+    <p style="margin-top:1.4rem"><a href="https://github.com/haleemurrasheed" target="_blank" rel="noopener">All projects on GitHub</a></p>
+  </div>
+</section>
+
+<section id="beyond">
+  <div class="wrap">
+    <h2>Beyond code</h2>
+    <div class="grid">
+      <article class="card"><h3>Curiosity</h3><p>Mathematics and the way people learn. These interests are why I care about tools that make information clear.</p></article>
+      <article class="card"><h3>Languages</h3><p>English, German, Urdu and Punjabi, plus some French. I am always practicing another one.</p></article>
+      <article class="card"><h3>Sport and reading</h3><p>Cricket, football and table tennis, and a steady reading habit.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I am open to roles in automation and AI, IT project coordination, data and web development. The quickest way to reach me is by email.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:haleem.rasheed@me.com">haleem.rasheed@me.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/haleem-ur-rasheed-04992421/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/haleemurrasheed" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Haleem ur Rasheed</div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('theme');
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  try{var s=localStorage.getItem('theme');if(s==='light'||s==='dark')root.setAttribute('data-theme',s)}catch(e){}
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':mq.matches}
+  function label(){btn.textContent=isDark()?'Light mode':'Dark mode'}
+  btn.addEventListener('click',function(){
+    var next=isDark()?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next)}catch(e){}
+    label();
+  });
+  if(mq.addEventListener)mq.addEventListener('change',label);
+  label();
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
